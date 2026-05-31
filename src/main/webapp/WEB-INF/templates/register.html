@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up</title>
+</head>
+<body>
+<h2>Sign Up</h2>
+
+<p style="color:red" th:if="${error}" th:text="${error}"></p>
+
+<form th:action="@{/app/register}" method="post" onsubmit="return validateForm()">
+    <label>Username: <input type="text" id="username" name="username" required></label><br><br>
+    <label>Password: <input type="password" id="password" name="password" required></label><br><br>
+    <button type="submit">Register</button>
+</form>
+
+<a th:href="@{/app/home}">Back to Home</a>
+
+<script>
+    function validateForm() {
+        var user = document.getElementById("username").value;
+        var pass = document.getElementById("password").value;
+        if (user.length < 3 || pass.length < 3) {
+            alert("Username and Password must be at least 3 characters long.");
+            return false;
+        }
+        return true;
+    }
+</script>
+</body>
+</html>

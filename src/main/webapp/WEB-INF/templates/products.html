@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+</head>
+<body>
+<h2>Product Catalog</h2>
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="product : ${products}">
+        <td th:text="${product.name}"></td>
+        <td th:text="${product.price}"></td>
+        <td>
+            <form th:if="${session.user != null}" th:action="@{/app/make-order}" method="post">
+                <input type="hidden" name="productId" th:value="${product.id}" />
+                <button type="submit">Buy</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<br>
+<div>
+        <span th:if="${currentPage > 1}">
+            <a th:href="@{/app/products(page=${currentPage - 1})}">Previous</a>
+        </span>
+    <span th:text="'Page ' + ${currentPage} + ' of ' + ${totalPages}"></span>
+    <span th:if="${currentPage < totalPages}">
+            <a th:href="@{/app/products(page=${currentPage + 1})}">Next</a>
+        </span>
+</div>
+<br>
+<a th:href="@{/app/home}">Back to Home</a>
+</body>
+</html>
