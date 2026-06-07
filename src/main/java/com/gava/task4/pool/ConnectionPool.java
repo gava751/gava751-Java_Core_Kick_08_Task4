@@ -1,5 +1,8 @@
 package com.gava.task4.pool;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -9,6 +12,7 @@ import java.util.concurrent.BlockingQueue;
 public enum ConnectionPool {
     INSTANCE;
 
+    private static final Logger log = LoggerFactory.getLogger(ConnectionPool.class);
     private BlockingQueue<Connection> pool;
 
     public void init(String url, String user, String pass, int poolSize) {
@@ -19,7 +23,7 @@ public enum ConnectionPool {
                 pool.add(DriverManager.getConnection(url, user, pass));
             }
         } catch (ClassNotFoundException | SQLException e) {
-            throw new RuntimeException(e);
+            throw new ExceptionInInitializerError(e.getMessage());
         }
     }
 
@@ -27,8 +31,9 @@ public enum ConnectionPool {
         try {
             return pool.take();
         } catch (InterruptedException e) {
+            log.error("Interrupted while getting connection", e);
             Thread.currentThread().interrupt();
-            throw new RuntimeException(e);
+            return null;
         }
     }
 
@@ -43,7 +48,7 @@ public enum ConnectionPool {
             try {
                 connection.close();
             } catch (SQLException e) {
-                throw new RuntimeException(e);
+                log.error("Error closing connection during pool destruction", e);
             }
         }
     }

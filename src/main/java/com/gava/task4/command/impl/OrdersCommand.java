@@ -10,7 +10,7 @@ import jakarta.servlet.http.HttpSession;
 
 import java.util.List;
 
-public class OrdersCommandImpl implements Command {
+public class OrdersCommand implements Command {
     private final OrderDao orderDao = new OrderDao();
 
     @Override

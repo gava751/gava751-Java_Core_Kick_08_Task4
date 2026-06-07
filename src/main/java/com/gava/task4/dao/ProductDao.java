@@ -1,5 +1,6 @@
 package com.gava.task4.dao;
 
+import com.gava.task4.exception.AppException;
 import com.gava.task4.model.Product;
 import com.gava.task4.pool.ConnectionPool;
 
@@ -29,7 +30,7 @@ public class ProductDao {
                 ));
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new AppException("Error while finding products", e);
         } finally {
             ConnectionPool.INSTANCE.releaseConnection(connection);
         }
@@ -44,7 +45,7 @@ public class ProductDao {
                 return resultSet.getInt(1);
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new AppException("Error while counting products", e);
         } finally {
             ConnectionPool.INSTANCE.releaseConnection(connection);
         }

@@ -1,5 +1,6 @@
 package com.gava.task4.dao;
 
+import com.gava.task4.exception.AppException;
 import com.gava.task4.model.OrderDto;
 import com.gava.task4.pool.ConnectionPool;
 
@@ -43,7 +44,7 @@ public class OrderDao {
                 ));
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new AppException("Error findingById", e);
         } finally {
             ConnectionPool.INSTANCE.releaseConnection(connection);
         }

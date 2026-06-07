@@ -1,5 +1,6 @@
 package com.gava.task4.dao;
 
+import com.gava.task4.exception.AppException;
 import com.gava.task4.model.User;
 import com.gava.task4.pool.ConnectionPool;
 import org.slf4j.Logger;
@@ -31,7 +32,7 @@ public class UserDao {
             }
         } catch (SQLException e) {
             log.error("Error finding user by username", e);
-            throw new RuntimeException(e);
+            throw new AppException("Error finding user by username", e);
         } finally {
             ConnectionPool.INSTANCE.releaseConnection(connection);
         }

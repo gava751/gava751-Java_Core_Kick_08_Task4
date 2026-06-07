@@ -1,12 +1,7 @@
 package com.gava.task4.controller;
 
 import com.gava.task4.command.Command;
-import com.gava.task4.command.impl.LoginCommandImpl;
-import com.gava.task4.command.impl.LogoutCommandImpl;
-import com.gava.task4.command.impl.ProductsCommandImpl;
-import com.gava.task4.command.impl.RegisterCommandImpl;
-import com.gava.task4.command.impl.OrdersCommandImpl;
-import com.gava.task4.command.impl.MakeOrderCommandImpl;
+import com.gava.task4.command.impl.*;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -19,13 +14,19 @@ import org.thymeleaf.web.IWebExchange;
 import org.thymeleaf.web.servlet.JakartaServletWebApplication;
 
 import java.io.IOException;
-import java.util.HashMap;
 import java.util.Map;
 
 @WebServlet("/app/*")
 public class FrontController extends HttpServlet {
     private TemplateEngine templateEngine;
-    private final Map<String, Command> commands = new HashMap<>();
+    private final Map<String, Command> commands = Map.of(
+            "login", new LoginCommand(),
+            "logout", new LogoutCommand(),
+            "register", new RegisterCommand(),
+            "products", new ProductsCommand(),
+            "make-order", new MakeOrderCommand(),
+            "orders", new OrdersCommand()
+    );
 
     @Override
     public void init() {
@@ -37,13 +38,6 @@ public class FrontController extends HttpServlet {
 
         templateEngine = new TemplateEngine();
         templateEngine.setTemplateResolver(templateResolver);
-
-        commands.put("login", new LoginCommandImpl());
-        commands.put("logout", new LogoutCommandImpl());
-        commands.put("register", new RegisterCommandImpl());
-        commands.put("products", new ProductsCommandImpl());
-        commands.put("make-order", new MakeOrderCommandImpl());
-        commands.put("orders", new OrdersCommandImpl());
     }
 
     @Override

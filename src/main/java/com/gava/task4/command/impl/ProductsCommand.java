@@ -1,15 +1,12 @@
 package com.gava.task4.command.impl;
 
 import com.gava.task4.command.Command;
-import com.gava.task4.dao.ProductDao;
-import com.gava.task4.model.Product;
+import com.gava.task4.service.OrderService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import java.util.List;
-
-public class ProductsCommandImpl implements Command {
-    private final ProductDao productDao = new ProductDao();
+public class ProductsCommand implements Command {
+    private final OrderService orderService = new OrderService();
 
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) {
@@ -24,14 +21,9 @@ public class ProductsCommandImpl implements Command {
             }
         }
 
-        int offset = (page - 1) * limit;
-        List<Product> products = productDao.findAll(limit, offset);
-        int totalProducts = productDao.countAll();
-        int totalPages = (int) Math.ceil((double) totalProducts / limit);
-
-        request.setAttribute("products", products);
+        request.setAttribute("products", orderService.getProducts(limit, (page - 1) * limit));
+        request.setAttribute("totalPages", orderService.getTotalPages(limit));
         request.setAttribute("currentPage", page);
-        request.setAttribute("totalPages", totalPages);
 
         return "products";
     }

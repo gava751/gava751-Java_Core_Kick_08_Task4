@@ -1,14 +1,14 @@
 package com.gava.task4.command.impl;
 
 import com.gava.task4.command.Command;
-import com.gava.task4.dao.OrderDao;
 import com.gava.task4.model.User;
+import com.gava.task4.service.OrderService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-public class MakeOrderCommandImpl implements Command {
-    private final OrderDao orderDao = new OrderDao();
+public class MakeOrderCommand implements Command {
+    private final OrderService orderService = new OrderService();
 
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) {
@@ -24,7 +24,7 @@ public class MakeOrderCommandImpl implements Command {
             if (productIdStr != null) {
                 try {
                     Long productId = Long.parseLong(productIdStr);
-                    orderDao.save(user.getId(), productId);
+                    orderService.makeOrder(user.getId(), productId);
                 } catch (NumberFormatException ignored) {
                 }
             }
